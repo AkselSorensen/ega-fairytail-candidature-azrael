@@ -764,7 +764,124 @@
             </div>
           </section>
 
-          <!-- Section 4: Carte de Fiore -->
+          <!-- Section 4: Statistiques & Accomplissements -->
+          <section class="w-full max-w-[1400px] px-6 py-24 bg-primary/5 border-y border-primary/10" id="statistiques">
+            <div class="flex flex-col items-center mb-16 text-center">
+              <span class="text-primary font-bold uppercase tracking-[0.4em] text-sm reveal-up">Performance</span>
+              <h2 class="text-slate-100 text-4xl md:text-5xl font-black mt-2 reveal-up">Statistiques & Accomplissements</h2>
+              <p class="text-slate-400 mt-4 max-w-2xl reveal-up">
+                Les chiffres qui témoignent de l'expérience et du dévouement d'Azrael au service de Fiore.
+              </p>
+              <div class="w-24 h-1 bg-primary mt-6 reveal-up"></div>
+            </div>
+
+            <div class="max-w-[1200px] mx-auto">
+              <!-- Stats Grid -->
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Stat 1 -->
+                <div class="glass-panel p-8 rounded-xl border border-primary/30 reveal-up relative overflow-hidden group">
+                  <div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all duration-500"></div>
+                  <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="material-symbols-outlined text-primary text-3xl">task_alt</span>
+                      <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse shadow-[0_0_8px_#4ade80]"></div>
+                    </div>
+                    <div class="text-5xl font-black text-white mb-2 stat-counter" data-target="152">0</div>
+                    <p class="text-slate-400 text-sm uppercase tracking-widest">Missions Accomplies</p>
+                  </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="glass-panel p-8 rounded-xl border border-primary/30 reveal-up relative overflow-hidden group">
+                  <div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all duration-500"></div>
+                  <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="material-symbols-outlined text-primary text-3xl">groups</span>
+                      <div class="w-2 h-2 bg-blue-400 rounded-full animate-pulse shadow-[0_0_8px_#60a5fa]"></div>
+                    </div>
+                    <div class="text-5xl font-black text-white mb-2 stat-counter" data-target="2247">0</div>
+                    <p class="text-slate-400 text-sm uppercase tracking-widest">Âmes Sauvées</p>
+                  </div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="glass-panel p-8 rounded-xl border border-primary/30 reveal-up relative overflow-hidden group">
+                  <div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all duration-500"></div>
+                  <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="material-symbols-outlined text-primary text-3xl">verified</span>
+                      <div class="w-2 h-2 bg-purple-400 rounded-full animate-pulse shadow-[0_0_8px_#c084fc]"></div>
+                    </div>
+                    <div class="flex items-baseline gap-1 mb-2">
+                      <div class="text-5xl font-black text-white stat-counter" data-target="98">0</div>
+                      <span class="text-3xl font-bold text-primary">%</span>
+                    </div>
+                    <p class="text-slate-400 text-sm uppercase tracking-widest">Taux de Réussite</p>
+                  </div>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="glass-panel p-8 rounded-xl border border-primary/30 reveal-up relative overflow-hidden group">
+                  <div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all duration-500"></div>
+                  <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="material-symbols-outlined text-primary text-3xl">schedule</span>
+                      <div class="w-2 h-2 bg-amber-400 rounded-full animate-pulse shadow-[0_0_8px_#fbbf24]"></div>
+                    </div>
+                    <div class="text-5xl font-black text-white mb-2 stat-counter" data-target="14">0</div>
+                    <p class="text-slate-400 text-sm uppercase tracking-widest">Années d'Expérience</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detailed Achievements -->
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Achievement 1 -->
+                <div class="glass-panel p-6 rounded-xl border border-primary/30 reveal-left">
+                  <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0 border border-primary/40">
+                      <span class="material-symbols-outlined text-primary text-xl">shield_lock</span>
+                    </div>
+                    <div>
+                      <h3 class="text-white font-bold mb-1">Brèches Éthériques Scellées</h3>
+                      <p class="text-3xl font-black text-primary mb-2 stat-counter" data-target="37">0</p>
+                      <p class="text-slate-400 text-xs">Dont 5 de classe critique (S+)</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Achievement 2 -->
+                <div class="glass-panel p-6 rounded-xl border border-primary/30 reveal-up">
+                  <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0 border border-primary/40">
+                      <span class="material-symbols-outlined text-primary text-xl">auto_stories</span>
+                    </div>
+                    <div>
+                      <h3 class="text-white font-bold mb-1">Grimoires Sécurisés</h3>
+                      <p class="text-3xl font-black text-primary mb-2 stat-counter" data-target="89">0</p>
+                      <p class="text-slate-400 text-xs">Artefacts interdits confinés</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Achievement 3 -->
+                <div class="glass-panel p-6 rounded-xl border border-primary/30 reveal-right">
+                  <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0 border border-primary/40">
+                      <span class="material-symbols-outlined text-primary text-xl">handshake</span>
+                    </div>
+                    <div>
+                      <h3 class="text-white font-bold mb-1">Médiations Réussies</h3>
+                      <p class="text-3xl font-black text-primary mb-2 stat-counter" data-target="64">0</p>
+                      <p class="text-slate-400 text-xs">Conflits résolus pacifiquement</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 5: Carte de Fiore -->
           <section class="w-full max-w-[1400px] px-6 py-24 border-y border-primary/10" id="carte">
             <div class="flex flex-col items-center mb-16 text-center">
               <span class="text-primary font-bold uppercase tracking-[0.4em] text-sm reveal-up">Territoires</span>
@@ -1564,6 +1681,50 @@
         window.addEventListener("load", () => {
           Promise.resolve(fontsReady).finally(finish);
         });
+      })();
+    </script>
+
+    <!-- Stats Counter Animation Script -->
+    <script>
+      (() => {
+        const counters = document.querySelectorAll('.stat-counter');
+        
+        function animateCounter(element) {
+          const target = parseInt(element.getAttribute('data-target'));
+          const duration = 2000; // 2 seconds
+          const start = performance.now();
+          
+          function update(currentTime) {
+            const elapsed = currentTime - start;
+            const progress = Math.min(elapsed / duration, 1);
+            
+            // Easing function (easeOutExpo)
+            const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+            
+            const current = Math.floor(eased * target);
+            element.textContent = current;
+            
+            if (progress < 1) {
+              requestAnimationFrame(update);
+            } else {
+              element.textContent = target;
+            }
+          }
+          
+          requestAnimationFrame(update);
+        }
+        
+        // Observe counters and animate when visible
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.5 });
+        
+        counters.forEach(counter => observer.observe(counter));
       })();
     </script>
 
