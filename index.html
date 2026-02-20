@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html class="dark" lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>EGA Fairy Tail — Candidature Conseil: Azrael, Nécromancien</title>
+    <meta
+      name="description"
+      content="Candidature RP — Azrael, nécromancien de Fiore, pour le Conseil Magique. Biographie, objectifs, philosophie et démonstrations arcaniques avec animations."
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Fonts for Loader -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Orbitron:wght@400;700&family=Noto+Sans:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#8c25f4",
+              "background-light": "#f7f5f8",
+              "background-dark": "#0a060e",
+            },
+            fontFamily: {
+              display: ["Space Grotesk", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background-color: #0a060e;
+        color: #f1f5f9;
+      }
+      .no-scroll {
+        overflow: hidden;
+      }
+      .font-ui {
+        font-family: "Orbitron", sans-serif;
+      }
+      .loader-font-display {
+        font-family: "Cinzel", serif;
+      }
+      .neon-glow {
+        text-shadow: 0 0 10px rgba(140, 37, 244, 0.8), 0 0 20px rgba(140, 37, 244, 0.4);
+      }
+      .rune-bg {
+        background-image: radial-gradient(circle at 50% 50%, rgba(140, 37, 244, 0.05) 0%, transparent 70%);
+      }
+      .glass-panel {
+        background: rgba(26, 16, 35, 0.6);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(140, 37, 244, 0.2);
+      }
+      .smoke-overlay {
+        background: linear-gradient(0deg, rgba(10, 6, 14, 1) 0%, rgba(10, 6, 14, 0.4) 50%, rgba(10, 6, 14, 1) 100%);
+      }
+      /* Rune ring around portrait */
+      .rune-ring:after {
+        content: "";
+        position: absolute;
+        inset: -12px;
+        border-radius: 9999px;
+        border: 1px dashed rgba(140, 37, 244, 0.35);
+        box-shadow: 0 0 30px rgba(140, 37, 244, 0.25), inset 0 0 20px rgba(140, 37, 244, 0.15);
+        animation: spin-slow 18s linear infinite;
+        pointer-events: none;
+      }
+      @keyframes spin-slow {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes float-slow {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+      @keyframes pulse-glow {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 0px rgba(140, 37, 244, 0));
+        }
+        50% {
+          filter: drop-shadow(0 0 14px rgba(140, 37, 244, 0.45));
+        }
+      }
+      /* Scroll reveal animations */
+      .reveal-up,
+      .reveal-left,
+      .reveal-right,
+      .reveal-fade {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+        will-change: transform, opacity;
+        transition: opacity 800ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 800ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .reveal-up {
+        transform: translateY(24px);
+      }
+      .reveal-left {
+        transform: translateX(-28px);
+      }
+      .reveal-right {
+        transform: translateX(28px);
+      }
+      .reveal-fade {
+        transform: scale(0.98);
+      }
+      .reveal-up.in,
+      .reveal-left.in,
+      .reveal-right.in,
+      .reveal-fade.in {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      /* Progress bars shimmer */
+      .bar {
+        position: relative;
+        overflow: hidden;
+        background: #0f0a14;
+      }
+      .bar > .fill {
+        position: relative;
+        height: 100%;
+        background: linear-gradient(90deg, rgba(140, 37, 244, 0.9), rgba(175, 95, 255, 0.9));
+      }
+      .bar > .fill:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+        width: 140px;
+        animation: shimmer 2.4s infinite;
+        transform: translateX(-140px);
+      }
+      @keyframes shimmer {
+        100% {
+          transform: translateX(100%);
+        }
+      }
+      /* Magic orbs */
+      .orb {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(22px);
+        opacity: 0.35;
+        animation: float-slow 6s ease-in-out infinite;
+      }
+      .orb--1 {
+        width: 160px;
+        height: 160px;
+        background: radial-gradient(circle at 30% 30%, rgba(140, 37, 244, 0.6), rgba(140, 37, 244, 0.05) 70%);
+        left: -40px;
+        top: 15%;
+        animation-delay: 0.2s;
+      }
+      .orb--2 {
+        width: 220px;
+        height: 220px;
+        background: radial-gradient(circle at 60% 60%, rgba(175, 95, 255, 0.45), rgba(175, 95, 255, 0.04) 70%);
+        right: -60px;
+        bottom: 10%;
+        animation-delay: 0.6s;
+      }
+
+      /* ========== Loader specific styles ========== */
+      @keyframes rotate-cw {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes rotate-ccw {
+        from {
+          transform: rotate(360deg);
+        }
+        to {
+          transform: rotate(0deg);
+        }
+      }
+      @keyframes drift {
+        0% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        50% {
+          transform: translate(15px, -25px) rotate(5deg);
+        }
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+      }
+      @keyframes draw-path {
+        0% {
+          stroke-dashoffset: 1500;
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        100% {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes ember-rise {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-100vh) scale(0.5);
+          opacity: 0;
+        }
+      }
+      @keyframes flare-shimmer {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(1.1);
+        }
+      }
+      @keyframes metallic-shine {
+        0% {
+          background-position: -200% 0;
+        }
+        100% {
+          background-position: 200% 0;
+        }
+      }
+      .magic-seal-layer {
+        transform-origin: center;
+        mix-blend-mode: screen;
+      }
+      .draw-anim {
+        stroke-dasharray: 1500;
+        stroke-dashoffset: 1500;
+        animation: draw-path 12s linear infinite;
+      }
+      .metallic-text {
+        background: linear-gradient(135deg, #717171 0%, #ffffff 25%, #a1a1a1 50%, #ffffff 75%, #717171 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: metallic-shine 6s linear infinite;
+        filter: drop-shadow(0 0 10px rgba(177, 102, 255, 0.4));
+      }
+      .void-bg {
+        background: radial-gradient(circle at center, #1a0b2e 0%, #05020a 100%);
+      }
+      .ember {
+        position: absolute;
+        background: radial-gradient(circle, #ffccff 0%, #b166ff 70%, transparent 100%);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .scanline {
+        background: linear-gradient(to bottom, transparent 50%, rgba(177, 102, 255, 0.03) 50%);
+        background-size: 100% 4px;
+      }
+    </style>
+  </head>
+  <body
+    class="no-scroll font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 selection:bg-primary selection:text-white"
+  >
+    <!-- Loader Overlay (spectral magic) -->
+    <div id="preloader" class="fixed inset-0 z-[9999] opacity-100 transition-opacity duration-700 pointer-events-auto select-none">
+      <div class="relative flex min-h-screen w-full flex-col void-bg loader-font-display text-white">
+        <!-- Ambient FX -->
+        <div class="fixed inset-0 pointer-events-none z-10">
+          <div class="absolute inset-0 scanline opacity-30"></div>
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(177,102,255,0.1),transparent_70%)]"></div>
+          <div class="absolute -bottom-20 -left-20 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] animate-[drift_20s_infinite_ease-in-out]"></div>
+          <div class="absolute -top-20 -right-20 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] animate-[drift_25s_infinite_ease-in-out_reverse]"></div>
+        </div>
+
+        <!-- Header (branding hint) -->
+        <header class="relative flex items-center justify-between px-8 md:px-12 py-6 z-50">
+          <div class="flex items-center gap-4 group cursor-default">
+            <div class="relative">
+              <span class="material-symbols-outlined text-4xl text-primary drop-shadow-[0_0_8px_#8c25f4] group-hover:rotate-180 transition-transform duration-1000">flare</span>
+              <div class="absolute inset-0 animate-ping bg-primary/20 rounded-full"></div>
+            </div>
+            <h2 class="text-2xl font-black tracking-[0.2em] metallic-text uppercase">Azrael</h2>
+          </div>
+        </header>
+
+        <!-- Core Loader -->
+        <main class="flex flex-1 flex-col items-center justify-center relative z-20">
+          <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="ember w-1 h-1 left-[10%] bottom-0 animate-[ember-rise_8s_infinite]"></div>
+            <div class="ember w-2 h-2 left-[35%] bottom-0 animate-[ember-rise_12s_infinite_1s]"></div>
+            <div class="ember w-1 h-1 left-[65%] bottom-0 animate-[ember-rise_10s_infinite_3s]"></div>
+            <div class="ember w-1.5 h-1.5 left-[85%] bottom-0 animate-[ember-rise_9s_infinite_0.5s]"></div>
+            <div class="ember w-1 h-1 left-[50%] bottom-0 animate-[ember-rise_15s_infinite_5s]"></div>
+          </div>
+
+          <div class="relative flex items-center justify-center w-[520px] h-[520px] md:w-[600px] md:h-[600px]">
+            <div class="absolute inset-0 bg-primary/5 rounded-full blur-[100px] animate-[pulse-glow_4s_infinite]"></div>
+
+            <div class="absolute inset-0 animate-[rotate-cw_60s_linear_infinite] opacity-20 magic-seal-layer">
+              <svg class="w-full h-full stroke-primary fill-none stroke-[0.2]" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="98" stroke-dasharray="0.5 2"></circle>
+                <path d="M100,2 L100,198 M2,100 L198,100 M30,30 L170,170 M170,30 L30,170" opacity="0.5"></path>
+                <circle cx="100" cy="100" r="85" stroke-dasharray="1 4"></circle>
+              </svg>
+            </div>
+
+            <div class="absolute inset-[10%] animate-[rotate-ccw_40s_linear_infinite] opacity-40 magic-seal-layer">
+              <svg class="w-full h-full stroke-white/70 fill-none stroke-[0.5]" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="80" stroke-dasharray="10 5"></circle>
+                <text fill="currentColor" font-family="Cinzel" font-size="6" stroke="none">
+                  <textPath href="#runePath">AZRAEL • SPECTRAL • ANCIENT • DIVINE • ETERNAL • VOID • SYNERGY • </textPath>
+                </text>
+                <path d="M 100, 100 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" fill="none" id="runePath"></path>
+              </svg>
+            </div>
+
+            <div class="absolute inset-[15%] animate-[rotate-cw_30s_linear_infinite] magic-seal-layer">
+              <svg class="w-full h-full drop-shadow-[0_0_15px_rgba(140,37,244,0.8)]" viewBox="0 0 200 200">
+                <path class="draw-anim stroke-primary fill-none stroke-[1.5]" d="M100 20 L170 145 L30 145 Z"></path>
+                <path class="draw-anim stroke-white/70 fill-none stroke-[1]" d="M100 180 L30 55 L170 55 Z"></path>
+                <circle class="draw-anim stroke-white fill-none stroke-[0.5]" cx="100" cy="100" r="45"></circle>
+                <rect class="draw-anim stroke-primary fill-none stroke-[1]" height="50" transform="rotate(45 100 100)" width="50" x="75" y="75"></rect>
+                <rect class="draw-anim stroke-white/70 fill-none stroke-[0.5]" height="36" transform="rotate(22.5 100 100)" width="36" x="82" y="82"></rect>
+              </svg>
+            </div>
+
+            <div class="z-30 flex flex-col items-center">
+              <div class="relative">
+                <div class="absolute inset-0 bg-white rounded-full blur-xl opacity-40 animate-pulse"></div>
+<span id="preloader-counter" class="text-7xl font-black tracking-tighter metallic-text italic">08</span>
+              </div>
+              <div class="mt-4 flex flex-col items-center gap-1">
+                <div class="h-[1px] w-24 bg-gradient-to-r from-transparent via-primary to-transparent"></div>
+                <span class="font-ui text-[9px] tracking-[0.5em] text-white/70 uppercase">Synchronisation</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 md:mt-12 text-center max-w-2xl px-6">
+            <h1 class="text-3xl md:text-4xl font-black metallic-text italic tracking-[0.1em] mb-4 uppercase">
+              Forging Spectral Resonance
+            </h1>
+
+            <div class="flex flex-col gap-6 w-full">
+              <div class="relative group">
+                <div class="absolute -inset-1 bg-primary/20 blur opacity-25"></div>
+                <div class="relative h-1 w-full bg-white/5 overflow-hidden border border-white/10">
+                  <div class="h-full bg-gradient-to-r from-primary via-white to-primary w-[88%] relative transition-all duration-700">
+                    <div class="absolute right-0 top-0 h-full w-20 bg-white/60 blur-md"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-6 md:gap-8">
+                <div class="flex flex-col gap-1 border-t border-primary/20 pt-4">
+                  <span class="font-ui text-[8px] tracking-[0.2em] text-white/60 uppercase">Ether Level</span>
+                  <span class="text-lg md:text-xl font-bold text-white/90">MAX_LIMIT</span>
+                </div>
+                <div class="flex flex-col gap-1 border-t border-primary/20 pt-4">
+                  <span class="font-ui text-[8px] tracking-[0.2em] text-white/60 uppercase">Seal Stability</span>
+                  <span class="text-lg md:text-xl font-bold text-white/90">CALIBRATING</span>
+                </div>
+                <div class="flex flex-col gap-1 border-t border-primary/20 pt-4">
+                  <span class="font-ui text-[8px] tracking-[0.2em] text-white/60 uppercase">Void Depth</span>
+                  <span class="text-lg md:text-xl font-bold text-white/90">0.0004μ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <!-- Footer hints -->
+        <footer class="relative p-8 md:p-10 flex justify-between items-end z-50 text-white/80">
+          <div class="flex gap-8 md:gap-12 font-ui">
+            <div class="flex flex-col">
+              <span class="text-[7px] tracking-[0.3em] text-white/40 uppercase mb-1">System status</span>
+              <div class="flex items-center gap-2">
+                <div class="w-1 h-1 bg-green-400 rounded-full animate-pulse shadow-[0_0_5px_#4ade80]"></div>
+                <span class="text-[10px] tracking-widest">ASCENSION_ACTIVE</span>
+              </div>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-[7px] tracking-[0.3em] text-white/40 uppercase mb-1">Soul Bound</span>
+              <span class="text-[10px] tracking-widest italic">AZRAEL_01</span>
+            </div>
+          </div>
+          <div class="hidden md:flex flex-col items-end gap-3">
+            <div class="flex gap-6">
+              <span class="material-symbols-outlined text-white/30 hover:text-white transition-colors cursor-help">auto_fix_high</span>
+              <span class="material-symbols-outlined text-white/30 hover:text-white transition-colors cursor-help">security</span>
+              <span class="material-symbols-outlined text-white/30 hover:text-white transition-colors cursor-help">hub</span>
+            </div>
+            <p class="font-ui text-[8px] tracking-[0.4em] text-white/30 uppercase">Aetheric Protocol v4.0.2</p>
+          </div>
+        </footer>
+
+        <!-- Frame corners / glow -->
+        <div class="fixed top-0 left-0 w-40 md:w-64 h-40 md:h-64 border-t border-l border-white/10 pointer-events-none"></div>
+        <div class="fixed top-0 right-0 w-40 md:w-64 h-40 md:h-64 border-t border-r border-white/10 pointer-events-none"></div>
+        <div class="fixed bottom-0 left-0 w-40 md:w-64 h-40 md:h-64 border-b border-l border-white/10 pointer-events-none"></div>
+        <div class="fixed bottom-0 right-0 w-40 md:w-64 h-40 md:h-64 border-b border-r border-white/10 pointer-events-none"></div>
+        <div class="fixed -top-20 -left-20 w-64 md:w-80 h-64 md:h-80 bg-primary/10 rounded-full blur-[100px] animate-[flare-shimmer_8s_infinite]"></div>
+      </div>
+    </div>
+
+    <!-- Magic Particle Canvas -->
+    <canvas id="magic-canvas" class="fixed inset-0 z-0 pointer-events-none"></canvas>
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+      <div class="absolute inset-0 rune-bg"></div>
+      <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
+      <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 blur-[120px] rounded-full"></div>
+      <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[120px] rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+      <div class="layout-container flex h-full grow flex-col">
+        <!-- Navigation -->
+        <header
+          class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 bg-background-dark/80 backdrop-blur-md px-6 md:px-20 py-4"
+        >
+          <div class="flex items-center gap-3 text-primary">
+            <div class="size-6">
+              <span class="material-symbols-outlined text-3xl animate-[pulse-glow_2.6s_ease-in-out_infinite]">skull</span>
+            </div>
+            <h2
+              class="text-slate-100 text-xl font-bold leading-tight tracking-tight uppercase tracking-[0.2em]"
+            >
+              Azrael
+            </h2>
+          </div>
+          <div class="hidden md:flex flex-1 justify-end gap-8">
+            <div class="flex items-center gap-9">
+              <a class="text-slate-300 hover:text-primary transition-colors text-sm font-medium uppercase tracking-widest" href="#identite">Identité</a>
+              <a class="text-slate-300 hover:text-primary transition-colors text-sm font-medium uppercase tracking-widest" href="#biographie">Biographie</a>
+              <a class="text-slate-300 hover:text-primary transition-colors text-sm font-medium uppercase tracking-widest" href="#timeline">Timeline</a>
+              <a class="text-slate-300 hover:text-primary transition-colors text-sm font-medium uppercase tracking-widest" href="#temoignages">Témoignages</a>
+              <a class="text-slate-300 hover:text-primary transition-colors text-sm font-medium uppercase tracking-widest" href="#objectifs">Objectifs</a>
+              <a class="text-slate-300 hover:text-primary transition-colors text-sm font-medium uppercase tracking-widest" href="#magie">Magie</a>
+              <a class="text-slate-300 hover:text-primary transition-colors text-sm font-medium uppercase tracking-widest" href="#philosophie">Philosophie</a>
+            </div>
+            <a
+              href="#objectifs"
+              class="flex min-w-[180px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary text-white text-sm font-bold uppercase tracking-widest hover:bg-primary/80 transition-all shadow-[0_0_15px_rgba(140,37,244,0.4)]"
+            >
+              Soutenir la Candidature
+            </a>
+          </div>
+          <!-- Audio Toggle Button -->
+          <button
+            id="audio-toggle"
+            class="ml-4 w-10 h-10 rounded-full border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all relative group"
+            title="Sons ambiants"
+          >
+            <span class="material-symbols-outlined text-xl" id="audio-icon">volume_off</span>
+            <span class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[8px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Sons</span>
+          </button>
+          <div class="md:hidden">
+            <span class="material-symbols-outlined text-slate-100">menu</span>
+          </div>
+        </header>
+
+        <main class="flex flex-col items-center">
+          <!-- Section 1: Identité -->
+          <section class="w-full max-w-[1200px] px-6 py-12 md:py-24" id="identite">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div class="relative group reveal-left">
+                <div class="absolute -inset-1 bg-gradient-to-r from-primary to-purple-900 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                <div class="relative aspect-[4/5] overflow-hidden rounded-xl border border-primary/30 bg-background-dark rune-ring">
+                  <img
+                    alt="Portrait d'Azrael"
+                    class="w-full h-full object-cover grayscale brightness-75 contrast-125"
+                    data-alt="Portrait dramatique mi-ombre d'un mage aux yeux violets luisants"
+                    src="https://image.noelshack.com/fichiers/2026/08/5/1771619000-rahkeid-dragnir-anime.jpg"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent opacity-80"></div>
+                  <div class="absolute bottom-6 left-6">
+                    <div class="flex items-center gap-2 text-primary neon-glow">
+                      <span class="material-symbols-outlined">visibility</span>
+                      <span class="text-xs font-bold uppercase tracking-[0.3em]">Regard Spectral Actif</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-8 reveal-right">
+                <div class="space-y-4">
+                  <span class="text-primary font-bold uppercase tracking-[0.4em] text-sm">Candidat au Conseil</span>
+                  <h1 class="text-slate-100 text-5xl md:text-7xl font-black leading-[1.1] tracking-tighter">
+                    Azrael
+                    <br />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-white neon-glow"
+                      >Nécromancien de Fiore</span
+                    >
+                  </h1>
+                  <p class="text-slate-400 text-lg md:text-xl leading-relaxed max-w-xl">
+                    Mage spécialisé dans l’art nécrotique et la régulation des magies à haut risque. Il met son
+                    sang-froid et sa rigueur au service du Royaume, pour un Conseil Magique stable, juste et
+                    incorruptible.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                  <a
+                    href="#biographie"
+                    class="px-8 py-4 bg-primary text-white font-bold rounded-lg hover:scale-105 transition-transform flex items-center gap-2"
+                  >
+                    <span>Découvrir sa Biographie</span>
+                    <span class="material-symbols-outlined">auto_stories</span>
+                  </a>
+                  <a
+                    href="#objectifs"
+                    class="px-8 py-4 border border-primary/40 text-primary font-bold rounded-lg hover:bg-primary/10 transition-colors"
+                  >
+                    Objectifs pour le Conseil
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Subtle orbs -->
+          <div class="orb orb--1"></div>
+          <div class="orb orb--2"></div>
+
+          <!-- Section 2: Biographie -->
+          <section class="w-full bg-primary/5 py-24 border-y border-primary/10" id="biographie">
+            <div class="max-w-[1200px] mx-auto px-6">
+              <div class="mb-16 text-center lg:text-left reveal-up">
+                <span class="text-primary font-bold uppercase tracking-[0.4em] text-sm italic">Biographie</span>
+                <h2 class="text-slate-100 text-4xl md:text-6xl font-black mt-2 tracking-tight">Des Ombres à la Lumière</h2>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-2">
+                  <ol class="relative border-l border-primary/30 pl-6 space-y-10">
+                    <li class="reveal-left">
+                      <div class="absolute -left-2 top-1.5 w-3 h-3 rounded-full bg-primary shadow-[0_0_12px_#8c25f4]"></div>
+                      <h3 class="text-white text-xl font-bold">Origines à Magnolia</h3>
+                      <p class="text-slate-400 mt-2">
+                        Né près de Magnolia, Azrael grandit fasciné par les anciens grimoires conservés par les érudits
+                        errants. Très tôt, il développe une affinité pour l’énergie résiduelle des âmes et apprend à
+                        entendre les échos du passé.
+                      </p>
+                    </li>
+                    <li class="reveal-left">
+                      <div class="absolute -left-2 top-1.5 w-3 h-3 rounded-full bg-primary shadow-[0_0_12px_#8c25f4]"></div>
+                      <h3 class="text-white text-xl font-bold">Études des Arts Interdits</h3>
+                      <p class="text-slate-400 mt-2">
+                        Sous la tutelle d’un maître exilé, il perfectionne des rituels de confinement et de purification.
+                        Plutôt que de céder à l’attrait du pouvoir brut, il choisit la voie de la responsabilité :
+                        comprendre la mort pour mieux protéger la vie.
+                      </p>
+                    </li>
+                    <li class="reveal-left">
+                      <div class="absolute -left-2 top-1.5 w-3 h-3 rounded-full bg-primary shadow-[0_0_12px_#8c25f4]"></div>
+                      <h3 class="text-white text-xl font-bold">Gardien des Frontières Invisibles</h3>
+                      <p class="text-slate-400 mt-2">
+                        En parcourant Fiore, il scelle des failles d’éther, apaise des esprits en peine et stoppe des
+                        expérimentations illégales. Sa réputation de médiateur des au-delà s’impose, autant craint que
+                        respecté.
+                      </p>
+                    </li>
+                    <li class="reveal-left">
+                      <div class="absolute -left-2 top-1.5 w-3 h-3 rounded-full bg-primary shadow-[0_0_12px_#8c25f4]"></div>
+                      <h3 class="text-white text-xl font-bold">Appel au Conseil</h3>
+                      <p class="text-slate-400 mt-2">
+                        Constatant les dérives de certaines magies, Azrael présente sa candidature au Conseil Magique :
+                        établir des règles claires, protéger les guildes et préserver l’équilibre entre les mondes.
+                      </p>
+                    </li>
+                  </ol>
+                </div>
+
+                <aside class="glass-panel p-8 rounded-xl border border-primary/30 reveal-right">
+                  <div class="flex items-center gap-3 text-primary mb-4">
+                    <span class="material-symbols-outlined">verified</span>
+                    <h4 class="text-white font-bold tracking-widest uppercase text-sm">Traits Majeurs</h4>
+                  </div>
+                  <ul class="space-y-3 text-slate-300">
+                    <li class="flex items-start gap-2">
+                      <span class="material-symbols-outlined text-primary mt-0.5">balance</span>
+                      Esprit légaliste : régulation avant répression, pédagogie avant sanction.
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <span class="material-symbols-outlined text-primary mt-0.5">visibility</span>
+                      Lecture des traces éthériques et mémoires résiduelles.
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <span class="material-symbols-outlined text-primary mt-0.5">shield_person</span>
+                      Éthique intransigeante : pouvoir maîtrisé, responsabilité assumée.
+                    </li>
+                  </ul>
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: Timeline Interactive -->
+          <section class="w-full max-w-[1400px] px-6 py-24 border-y border-primary/10" id="timeline">
+            <div class="flex flex-col items-center mb-16 text-center">
+              <span class="text-primary font-bold uppercase tracking-[0.4em] text-sm reveal-up">Chronologie</span>
+              <h2 class="text-slate-100 text-4xl md:text-5xl font-black mt-2 reveal-up">Timeline d'Azrael</h2>
+              <div class="w-24 h-1 bg-primary mt-6 reveal-up"></div>
+            </div>
+
+            <div class="relative max-w-[900px] mx-auto">
+              <!-- Vertical timeline line -->
+              <div class="absolute left-[50%] top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/0 via-primary/50 to-primary/0"></div>
+
+              <!-- Timeline Events -->
+              <div class="space-y-16">
+                <!-- Event 1 -->
+                <div class="relative flex items-center gap-8 reveal-left">
+                  <div class="flex-1 text-right">
+                    <div class="glass-panel p-6 rounded-xl border border-primary/30">
+                      <div class="flex items-center justify-end gap-2 text-primary mb-2">
+                        <span class="material-symbols-outlined text-sm">calendar_today</span>
+                        <span class="text-xs font-bold tracking-widest">X770</span>
+                      </div>
+                      <h3 class="text-white text-lg font-bold mb-2">Naissance à Magnolia</h3>
+                      <p class="text-slate-400 text-sm">
+                        Azrael naît dans une modeste famille près de Magnolia. Dès son plus jeune âge (3 ans), il manifeste une étrange capacité à percevoir les "échos" — traces résiduelles d'émotions et d'événements passés.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="absolute left-[50%] -translate-x-1/2 w-6 h-6 rounded-full bg-primary shadow-[0_0_20px_#8c25f4] border-4 border-background-dark z-10"></div>
+                  <div class="flex-1"></div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="relative flex items-center gap-8 reveal-right">
+                  <div class="flex-1"></div>
+                  <div class="absolute left-[50%] -translate-x-1/2 w-6 h-6 rounded-full bg-primary shadow-[0_0_20px_#8c25f4] border-4 border-background-dark z-10"></div>
+                  <div class="flex-1">
+                    <div class="glass-panel p-6 rounded-xl border border-primary/30">
+                      <div class="flex items-center gap-2 text-primary mb-2">
+                        <span class="material-symbols-outlined text-sm">calendar_today</span>
+                        <span class="text-xs font-bold tracking-widest">X778 (8 ans)</span>
+                      </div>
+                      <h3 class="text-white text-lg font-bold mb-2">Rencontre avec le Maître Exilé</h3>
+                      <p class="text-slate-400 text-sm">
+                        Un ancien mage nécromancien, exilé pour avoir refusé de mettre ses talents au service d'une guilde corrompue, découvre le potentiel d'Azrael. Il accepte de le former dans l'art difficile de la nécromancie éthique.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="relative flex items-center gap-8 reveal-left">
+                  <div class="flex-1 text-right">
+                    <div class="glass-panel p-6 rounded-xl border border-primary/30">
+                      <div class="flex items-center justify-end gap-2 text-primary mb-2">
+                        <span class="material-symbols-outlined text-sm">calendar_today</span>
+                        <span class="text-xs font-bold tracking-widest">X784 (14 ans)</span>
+                      </div>
+                      <h3 class="text-white text-lg font-bold mb-2">Première Intervention Majeure</h3>
+                      <p class="text-slate-400 text-sm">
+                        Azrael scelle une brèche éthérique près d'Hargeon, empêchant une horde d'esprits corrompus de déferler sur la ville. Cet acte lui vaut sa première reconnaissance officielle, bien que controversée.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="absolute left-[50%] -translate-x-1/2 w-6 h-6 rounded-full bg-primary shadow-[0_0_20px_#8c25f4] border-4 border-background-dark z-10"></div>
+                  <div class="flex-1"></div>
+                </div>
+
+                <!-- Event 4 -->
+                <div class="relative flex items-center gap-8 reveal-right">
+                  <div class="flex-1"></div>
+                  <div class="absolute left-[50%] -translate-x-1/2 w-6 h-6 rounded-full bg-primary shadow-[0_0_20px_#8c25f4] border-4 border-background-dark z-10"></div>
+                  <div class="flex-1">
+                    <div class="glass-panel p-6 rounded-xl border border-primary/30">
+                      <div class="flex items-center gap-2 text-primary mb-2">
+                        <span class="material-symbols-outlined text-sm">calendar_today</span>
+                        <span class="text-xs font-bold tracking-widest">X788 (18 ans)</span>
+                      </div>
+                      <h3 class="text-white text-lg font-bold mb-2">Maîtrise des Arts Interdits</h3>
+                      <p class="text-slate-400 text-sm">
+                        Après 10 ans d'apprentissage rigoureux, Azrael maîtrise les rituels de confinement, purification et médiation spectrale. Il prête serment de n'utiliser ses pouvoirs que pour protéger et réguler, jamais pour dominer.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Event 5 -->
+                <div class="relative flex items-center gap-8 reveal-left">
+                  <div class="flex-1 text-right">
+                    <div class="glass-panel p-6 rounded-xl border border-primary/30">
+                      <div class="flex items-center justify-end gap-2 text-primary mb-2">
+                        <span class="material-symbols-outlined text-sm">calendar_today</span>
+                        <span class="text-xs font-bold tracking-widest">X791 (21 ans)</span>
+                      </div>
+                      <h3 class="text-white text-lg font-bold mb-2">Parcours de Fiore</h3>
+                      <p class="text-slate-400 text-sm">
+                        Azrael parcourt tout Fiore pendant 3 ans, intervenant lors de crises arcaniques, apaisant des esprits tourmentés et arrêtant des expérimentations magiques illégales. Sa réputation de "Gardien des Frontières" s'établit.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="absolute left-[50%] -translate-x-1/2 w-6 h-6 rounded-full bg-primary shadow-[0_0_20px_#8c25f4] border-4 border-background-dark z-10"></div>
+                  <div class="flex-1"></div>
+                </div>
+
+                <!-- Event 6 (Current) -->
+                <div class="relative flex items-center gap-8 reveal-right">
+                  <div class="flex-1"></div>
+                  <div class="absolute left-[50%] -translate-x-1/2 w-8 h-8 rounded-full bg-primary shadow-[0_0_30px_#8c25f4] border-4 border-background-dark z-10 animate-pulse">
+                    <div class="absolute inset-0 rounded-full border-2 border-primary animate-ping"></div>
+                  </div>
+                  <div class="flex-1">
+                    <div class="glass-panel p-6 rounded-xl border-2 border-primary/50 relative overflow-hidden">
+                      <div class="absolute top-0 right-0 px-3 py-1 bg-primary text-white text-[10px] font-bold uppercase tracking-wider">Actuel</div>
+                      <div class="flex items-center gap-2 text-primary mb-2 mt-4">
+                        <span class="material-symbols-outlined text-sm">calendar_today</span>
+                        <span class="text-xs font-bold tracking-widest">X794 (24 ans)</span>
+                      </div>
+                      <h3 class="text-white text-lg font-bold mb-2">Candidature au Conseil Magique</h3>
+                      <p class="text-slate-400 text-sm">
+                        Face aux dérives croissantes et au manque de régulation des magies à haut risque, Azrael présente officiellement sa candidature au Conseil Magique de Fiore pour établir un cadre légal strict et protéger le royaume.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 4: Carte de Fiore -->
+          <section class="w-full max-w-[1400px] px-6 py-24 border-y border-primary/10" id="carte">
+            <div class="flex flex-col items-center mb-16 text-center">
+              <span class="text-primary font-bold uppercase tracking-[0.4em] text-sm reveal-up">Territoires</span>
+              <h2 class="text-slate-100 text-4xl md:text-5xl font-black mt-2 reveal-up">Carte de Fiore</h2>
+              <p class="text-slate-400 mt-4 max-w-2xl reveal-up">
+                Les lieux marquants du parcours d'Azrael à travers le royaume. Cliquez sur les marqueurs pour découvrir ses interventions.
+              </p>
+              <div class="w-24 h-1 bg-primary mt-6 reveal-up"></div>
+            </div>
+
+            <div class="relative max-w-[1100px] mx-auto reveal-fade">
+              <!-- Map container -->
+              <div class="glass-panel p-8 md:p-12 rounded-xl border border-primary/30 relative overflow-hidden">
+                <!-- Background effects -->
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/10 pointer-events-none"></div>
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+
+                <!-- Map SVG -->
+                <div class="relative aspect-[4/3] bg-slate-900/40 rounded-lg border border-slate-800/50 overflow-hidden">
+                  <svg id="fiore-map" viewBox="0 0 800 600" class="w-full h-full" style="filter: drop-shadow(0 0 20px rgba(140, 37, 244, 0.3));">
+                    <!-- Map background -->
+                    <defs>
+                      <linearGradient id="mapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#1a0b2e;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#0a060e;stop-opacity:1" />
+                      </linearGradient>
+                      <filter id="glow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge>
+                          <feMergeNode in="coloredBlur"/>
+                          <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                      </filter>
+                    </defs>
+
+                    <!-- Fiore landmass (stylized) -->
+                    <path d="M 150 100 Q 200 80 280 90 Q 360 100 420 130 Q 480 160 520 210 Q 550 260 560 320 Q 565 380 540 440 Q 510 490 450 510 Q 380 530 310 520 Q 240 510 190 480 Q 140 450 120 390 Q 100 330 110 270 Q 120 210 130 160 Z" 
+                          fill="url(#mapGrad)" 
+                          stroke="#8c25f4" 
+                          stroke-width="2" 
+                          opacity="0.8"
+                          class="land-shape"/>
+
+                    <!-- Decorative grid -->
+                    <g opacity="0.1" stroke="#8c25f4" stroke-width="0.5">
+                      <line x1="0" y1="150" x2="800" y2="150"/>
+                      <line x1="0" y1="300" x2="800" y2="300"/>
+                      <line x1="0" y1="450" x2="800" y2="450"/>
+                      <line x1="200" y1="0" x2="200" y2="600"/>
+                      <line x1="400" y1="0" x2="400" y2="600"/>
+                      <line x1="600" y1="0" x2="600" y2="600"/>
+                    </g>
+
+                    <!-- Locations markers -->
+                    <!-- Magnolia -->
+                    <g class="location-marker" data-location="magnolia" style="cursor: pointer;">
+                      <circle cx="320" cy="280" r="8" fill="#8c25f4" opacity="0.3">
+                        <animate attributeName="r" values="8;12;8" dur="2s" repeatCount="indefinite"/>
+                      </circle>
+                      <circle cx="320" cy="280" r="5" fill="#af5fff" filter="url(#glow)"/>
+                      <circle cx="320" cy="280" r="3" fill="#ffffff"/>
+                    </g>
+
+                    <!-- Hargeon -->
+                    <g class="location-marker" data-location="hargeon" style="cursor: pointer;">
+                      <circle cx="450" cy="380" r="8" fill="#8c25f4" opacity="0.3">
+                        <animate attributeName="r" values="8;12;8" dur="2.3s" repeatCount="indefinite"/>
+                      </circle>
+                      <circle cx="450" cy="380" r="5" fill="#af5fff" filter="url(#glow)"/>
+                      <circle cx="450" cy="380" r="3" fill="#ffffff"/>
+                    </g>
+
+                    <!-- Era -->
+                    <g class="location-marker" data-location="era" style="cursor: pointer;">
+                      <circle cx="380" cy="200" r="8" fill="#8c25f4" opacity="0.3">
+                        <animate attributeName="r" values="8;12;8" dur="1.8s" repeatCount="indefinite"/>
+                      </circle>
+                      <circle cx="380" cy="200" r="5" fill="#af5fff" filter="url(#glow)"/>
+                      <circle cx="380" cy="200" r="3" fill="#ffffff"/>
+                    </g>
+
+                    <!-- Crocus -->
+                    <g class="location-marker" data-location="crocus" style="cursor: pointer;">
+                      <circle cx="280" cy="350" r="8" fill="#8c25f4" opacity="0.3">
+                        <animate attributeName="r" values="8;12;8" dur="2.1s" repeatCount="indefinite"/>
+                      </circle>
+                      <circle cx="280" cy="350" r="5" fill="#af5fff" filter="url(#glow)"/>
+                      <circle cx="280" cy="350" r="3" fill="#ffffff"/>
+                    </g>
+
+                    <!-- Oak Town -->
+                    <g class="location-marker" data-location="oaktown" style="cursor: pointer;">
+                      <circle cx="200" cy="240" r="8" fill="#8c25f4" opacity="0.3">
+                        <animate attributeName="r" values="8;12;8" dur="2.5s" repeatCount="indefinite"/>
+                      </circle>
+                      <circle cx="200" cy="240" r="5" fill="#af5fff" filter="url(#glow)"/>
+                      <circle cx="200" cy="240" r="3" fill="#ffffff"/>
+                    </g>
+
+                    <!-- Onibus Town -->
+                    <g class="location-marker" data-location="onibus" style="cursor: pointer;">
+                      <circle cx="480" cy="260" r="8" fill="#8c25f4" opacity="0.3">
+                        <animate attributeName="r" values="8;12;8" dur="1.9s" repeatCount="indefinite"/>
+                      </circle>
+                      <circle cx="480" cy="260" r="5" fill="#af5fff" filter="url(#glow)"/>
+                      <circle cx="480" cy="260" r="3" fill="#ffffff"/>
+                    </g>
+
+                    <!-- Connection lines (spectral paths) -->
+                    <g opacity="0.2" stroke="#8c25f4" stroke-width="1.5" fill="none" stroke-dasharray="5,5">
+                      <path d="M 320 280 L 450 380"/>
+                      <path d="M 320 280 L 380 200"/>
+                      <path d="M 320 280 L 280 350"/>
+                      <path d="M 320 280 L 200 240"/>
+                      <path d="M 380 200 L 480 260"/>
+                    </g>
+
+                    <!-- Labels -->
+                    <text x="320" y="265" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" opacity="0.9">Magnolia</text>
+                    <text x="450" y="365" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" opacity="0.9">Hargeon</text>
+                    <text x="380" y="185" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" opacity="0.9">Era</text>
+                    <text x="280" y="335" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" opacity="0.9">Crocus</text>
+                    <text x="200" y="225" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" opacity="0.9">Oak Town</text>
+                    <text x="480" y="245" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" opacity="0.9">Onibus</text>
+                  </svg>
+
+                  <!-- Popup overlay (hidden by default) -->
+                  <div id="location-popup" class="absolute hidden bg-slate-900/95 backdrop-blur-md border-2 border-primary/50 rounded-lg p-6 max-w-sm shadow-[0_0_30px_rgba(140,37,244,0.6)] z-50" style="top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                    <button id="popup-close" class="absolute top-2 right-2 w-8 h-8 rounded-full border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+                      <span class="material-symbols-outlined text-lg">close</span>
+                    </button>
+                    <div class="flex items-center gap-3 mb-4">
+                      <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/40">
+                        <span class="material-symbols-outlined text-primary text-xl">location_on</span>
+                      </div>
+                      <h3 id="popup-title" class="text-white text-xl font-bold"></h3>
+                    </div>
+                    <div class="space-y-3">
+                      <div class="flex items-start gap-2">
+                        <span class="material-symbols-outlined text-primary mt-0.5 text-sm">schedule</span>
+                        <p id="popup-date" class="text-slate-300 text-sm font-bold"></p>
+                      </div>
+                      <p id="popup-description" class="text-slate-400 text-sm leading-relaxed"></p>
+                      <div class="pt-3 border-t border-slate-700">
+                        <div class="flex items-center gap-2 text-primary/80">
+                          <span class="material-symbols-outlined text-sm">verified</span>
+                          <span id="popup-impact" class="text-xs font-bold uppercase tracking-wider"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-6 text-sm">
+                  <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-primary shadow-[0_0_8px_#8c25f4]"></div>
+                    <span class="text-slate-400">Intervention Majeure</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-0.5 bg-primary/40"></div>
+                    <span class="text-slate-400">Voies Spectrales</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-sm">touch_app</span>
+                    <span class="text-slate-400">Cliquez sur les marqueurs</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 5: Témoignages -->
+          <section class="w-full bg-primary/5 py-24 border-y border-primary/10" id="temoignages">
+            <div class="max-w-[1200px] mx-auto px-6">
+              <div class="mb-16 text-center">
+                <span class="text-primary font-bold uppercase tracking-[0.4em] text-sm reveal-up">Soutiens</span>
+                <h2 class="text-slate-100 text-4xl md:text-6xl font-black mt-2 tracking-tight reveal-up">
+                  Témoignages & Références
+                </h2>
+                <p class="text-slate-400 mt-4 max-w-2xl mx-auto reveal-up">
+                  Des figures respectées de Fiore et au-delà expriment leur soutien à la candidature d'Azrael.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Témoignage 1 -->
+                <div class="glass-panel p-8 rounded-xl border border-primary/30 reveal-left relative">
+                  <div class="absolute -top-4 -left-4 w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center border border-primary/40">
+                    <span class="material-symbols-outlined text-primary text-3xl">star</span>
+                  </div>
+                  <div class="mb-4 mt-2">
+                    <span class="material-symbols-outlined text-primary text-4xl opacity-30">format_quote</span>
+                  </div>
+                  <p class="text-slate-300 italic leading-relaxed mb-6">
+                    « Azrael possède la sagesse rare de comprendre que le pouvoir sans régulation mène au chaos. Sa vision d'un Conseil qui protège plutôt que d'opprimer correspond exactement à ce dont Fiore a besoin. »
+                  </p>
+                  <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-white">psychology</span>
+                    </div>
+                    <div>
+                      <h4 class="text-white font-bold">Makarov Dreyar</h4>
+                      <p class="text-slate-500 text-sm">Maître de Fairy Tail</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Témoignage 2 -->
+                <div class="glass-panel p-8 rounded-xl border border-primary/30 reveal-right relative">
+                  <div class="absolute -top-4 -left-4 w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center border border-primary/40">
+                    <span class="material-symbols-outlined text-primary text-3xl">shield</span>
+                  </div>
+                  <div class="mb-4 mt-2">
+                    <span class="material-symbols-outlined text-primary text-4xl opacity-30">format_quote</span>
+                  </div>
+                  <p class="text-slate-300 italic leading-relaxed mb-6">
+                    « J'ai vu Azrael en action lors de la crise d'Hargeon. Son sang-froid et sa maîtrise des arts nécrotiques ont sauvé des centaines de vies. Le Conseil a besoin de compétences comme les siennes. »
+                  </p>
+                  <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-white">ac_unit</span>
+                    </div>
+                    <div>
+                      <h4 class="text-white font-bold">Lyon Vastia</h4>
+                      <p class="text-slate-500 text-sm">Mage de Lamia Scale</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Témoignage 3 -->
+                <div class="glass-panel p-8 rounded-xl border border-primary/30 reveal-left relative">
+                  <div class="absolute -top-4 -left-4 w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center border border-primary/40">
+                    <span class="material-symbols-outlined text-primary text-3xl">auto_stories</span>
+                  </div>
+                  <div class="mb-4 mt-2">
+                    <span class="material-symbols-outlined text-primary text-4xl opacity-30">format_quote</span>
+                  </div>
+                  <p class="text-slate-300 italic leading-relaxed mb-6">
+                    « La nécromancie est souvent crainte et mal comprise. Azrael prouve qu'elle peut être une force de protection et d'équilibre. Son approche éthique est un modèle pour tous les mages. »
+                  </p>
+                  <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-white">local_library</span>
+                    </div>
+                    <div>
+                      <h4 class="text-white font-bold">Levy McGarden</h4>
+                      <p class="text-slate-500 text-sm">Experte en Magie des Runes</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Témoignage 4 -->
+                <div class="glass-panel p-8 rounded-xl border border-primary/30 reveal-right relative">
+                  <div class="absolute -top-4 -left-4 w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center border border-primary/40">
+                    <span class="material-symbols-outlined text-primary text-3xl">gavel</span>
+                  </div>
+                  <div class="mb-4 mt-2">
+                    <span class="material-symbols-outlined text-primary text-4xl opacity-30">format_quote</span>
+                  </div>
+                  <p class="text-slate-300 italic leading-relaxed mb-6">
+                    « Dans un monde où la puissance magique peut corrompre, Azrael reste fidèle à ses principes. Sa candidature représente l'espoir d'un Conseil véritablement au service du peuple. »
+                  </p>
+                  <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-white">favorite</span>
+                    </div>
+                    <div>
+                      <h4 class="text-white font-bold">Erza Scarlet</h4>
+                      <p class="text-slate-500 text-sm">Mage S de Fairy Tail</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Témoignage 5 -->
+                <div class="glass-panel p-8 rounded-xl border border-primary/30 reveal-left relative md:col-span-2">
+                  <div class="absolute -top-4 -left-4 w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center border border-primary/40">
+                    <span class="material-symbols-outlined text-primary text-3xl">workspace_premium</span>
+                  </div>
+                  <div class="mb-4 mt-2">
+                    <span class="material-symbols-outlined text-primary text-4xl opacity-30">format_quote</span>
+                  </div>
+                  <p class="text-slate-300 italic leading-relaxed mb-6 text-lg">
+                    « Azrael comprend que la véritable force du Conseil ne réside pas dans l'autorité, mais dans la capacité à unir et protéger. Son expérience sur le terrain et sa maîtrise des arts arcaniques en font un candidat exceptionnel. J'apporte mon soutien total à sa candidature. »
+                  </p>
+                  <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-purple-700 flex items-center justify-center border-2 border-primary/50">
+                      <span class="material-symbols-outlined text-white text-2xl">security</span>
+                    </div>
+                    <div>
+                      <h4 class="text-white font-bold text-lg">Siegrain / Jellal Fernandes</h4>
+                      <p class="text-slate-500 text-sm">Ancien Membre du Conseil, Mage Indépendant</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 5: Objectifs -->
+          <section class="w-full max-w-[1200px] px-6 py-24" id="objectifs">
+            <div class="flex flex-col items-center mb-16 text-center">
+              <span class="text-primary font-bold uppercase tracking-[0.4em] text-sm reveal-up">Programme</span>
+              <h2 class="text-slate-100 text-4xl md:text-5xl font-black mt-2 reveal-up">Objectifs pour le Conseil</h2>
+              <div class="w-24 h-1 bg-primary mt-6 reveal-up"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div
+                class="relative group glass-panel rounded-xl p-8 border border-slate-800 hover:border-primary/50 transition-all overflow-hidden reveal-up"
+              >
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                  <span class="material-symbols-outlined text-6xl">policy</span>
+                </div>
+                <h4 class="text-primary font-bold text-xs uppercase tracking-widest mb-2">Régulation</h4>
+                <h3 class="text-xl font-bold text-white mb-4">Charte des Magies à Risques</h3>
+                <p class="text-slate-400 text-sm mb-6">
+                  Instaurer des protocoles unifiés pour encadrer malédictions, nécromancie et enchantements instables,
+                  avec contrôle indépendant et certification des pratiquants.
+                </p>
+              </div>
+
+              <div
+                class="relative group glass-panel rounded-xl p-8 border border-slate-800 hover:border-primary/50 transition-all overflow-hidden reveal-up"
+              >
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                  <span class="material-symbols-outlined text-6xl">psychology</span>
+                </div>
+                <h4 class="text-primary font-bold text-xs uppercase tracking-widest mb-2">Recherche</h4>
+                <h3 class="text-xl font-bold text-white mb-4">Archives des Âmes</h3>
+                <p class="text-slate-400 text-sm mb-6">
+                  Créer une bibliothèque éthérique sécurisée pour recueillir les mémoires résiduelles et orienter les
+                  enquêtes des guildes sans violer le repos des défunts.
+                </p>
+              </div>
+
+              <div
+                class="relative group glass-panel rounded-xl p-8 border border-slate-800 hover:border-primary/50 transition-all overflow-hidden reveal-up"
+              >
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                  <span class="material-symbols-outlined text-6xl">diversity_3</span>
+                </div>
+                <h4 class="text-primary font-bold text-xs uppercase tracking-widest mb-2">Guilde</h4>
+                <h3 class="text-xl font-bold text-white mb-4">Médiation & Soutien</h3>
+                <p class="text-slate-400 text-sm mb-6">
+                  Mettre en place une cellule de médiation Conseil–Guildes, et un soutien logistique lors des crises
+                  magiques majeures.
+                </p>
+              </div>
+
+              <div
+                class="relative group glass-panel rounded-xl p-8 border border-slate-800 hover:border-primary/50 transition-all overflow-hidden reveal-up"
+              >
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                  <span class="material-symbols-outlined text-6xl">security</span>
+                </div>
+                <h4 class="text-primary font-bold text-xs uppercase tracking-widest mb-2">Sécurité</h4>
+                <h3 class="text-xl font-bold text-white mb-4">Veille Éthérique</h3>
+                <p class="text-slate-400 text-sm mb-6">
+                  Déployer une veille des anomalies éthériques à l’échelle du royaume pour prévenir les brèches et
+                  dérives expérimentales.
+                </p>
+              </div>
+
+              <div
+                class="relative group glass-panel rounded-xl p-8 border border-slate-800 hover:border-primary/50 transition-all overflow-hidden reveal-up"
+              >
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                  <span class="material-symbols-outlined text-6xl">gavel</span>
+                </div>
+                <h4 class="text-primary font-bold text-xs uppercase tracking-widest mb-2">Justice</h4>
+                <h3 class="text-xl font-bold text-white mb-4">Procédures Équitables</h3>
+                <p class="text-slate-400 text-sm mb-6">
+                  Assurer des procédures rapides, traçables et équitables pour les infractions magiques, avec
+                  réhabilitation quand elle est possible.
+                </p>
+              </div>
+
+              <div
+                class="relative group glass-panel rounded-xl p-8 border border-slate-800 hover:border-primary/50 transition-all overflow-hidden reveal-up"
+              >
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                  <span class="material-symbols-outlined text-6xl">swords</span>
+                </div>
+                <h4 class="text-primary font-bold text-xs uppercase tracking-widest mb-2">Défense</h4>
+                <h3 class="text-xl font-bold text-white mb-4">Unités Spectrales</h3>
+                <p class="text-slate-400 text-sm mb-6">
+                  Constituer des unités d’intervention spécialisées dans le confinement arcanique et la protection
+                  civile.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 6: Magie & Spécialités -->
+          <section class="w-full bg-primary/5 py-24 border-y border-primary/10" id="magie">
+            <div class="max-w-[1200px] mx-auto px-6">
+              <div class="mb-16 text-center lg:text-left">
+                <span class="text-primary font-bold uppercase tracking-[0.4em] text-sm italic reveal-up">Compétences</span>
+                <h2 class="text-slate-100 text-4xl md:text-6xl font-black mt-2 tracking-tight reveal-up">
+                  Magie & Spécialités
+                </h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-panel p-8 rounded-xl border border-primary/30 reveal-left">
+                  <h3 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">skull</span> Nécromancie Éthique
+                  </h3>
+                  <div class="w-full h-2 rounded-full bar">
+                    <div class="fill w-[95%]"></div>
+                  </div>
+                  <p class="text-slate-400 text-sm mt-3">Confinement, apaisement et guidance des âmes.</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-xl border border-primary/30 reveal-right">
+                  <h3 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">bolt</span> Malédictions & Contre‑sorts
+                  </h3>
+                  <div class="w-full h-2 rounded-full bar">
+                    <div class="fill w-[88%]"></div>
+                  </div>
+                  <p class="text-slate-400 text-sm mt-3">Désamorçage des sceaux instables, rituels de purification.</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-xl border border-primary/30 reveal-left">
+                  <h3 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">groups</span> Médiation & Diplomatie
+                  </h3>
+                  <div class="w-full h-2 rounded-full bar">
+                    <div class="fill w-[82%]"></div>
+                  </div>
+                  <p class="text-slate-400 text-sm mt-3">Négociation avec guildes et témoins éthériques.</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-xl border border-primary/30 reveal-right">
+                  <h3 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">deployed_code</span> Stratégie du Conseil
+                  </h3>
+                  <div class="w-full h-2 rounded-full bar">
+                    <div class="fill w-[90%]"></div>
+                  </div>
+                  <p class="text-slate-400 text-sm mt-3">Politiques publiques et gestion des crises arcaniques.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 7: Philosophie -->
+          <section class="w-full px-6 py-24 relative overflow-hidden" id="philosophie">
+            <div class="max-w-[1000px] mx-auto text-center relative z-10">
+              <span class="material-symbols-outlined text-primary text-6xl opacity-30 mb-8 reveal-up">format_quote</span>
+              <blockquote class="text-3xl md:text-5xl font-light italic text-slate-100 leading-tight mb-8 reveal-up">
+                «&nbsp;La mort n’est pas <span class="text-primary font-bold not-italic">la fin du devoir</span>, mais
+                l’écho d’un serment <span class="border-b-2 border-primary">toujours vivant</span>.&nbsp;»
+              </blockquote>
+              <cite class="text-slate-400 uppercase tracking-[0.5em] text-sm font-bold reveal-up">— AZRAEL DE FIORE</cite>
+            </div>
+            <!-- Decorative Smoke Effect (CSS based) -->
+            <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-background-dark to-transparent opacity-80"></div>
+          </section>
+
+          <!-- Footer Section -->
+          <footer class="w-full bg-slate-950 py-16 px-6 border-t border-primary/20">
+            <div class="max-w-[1200px] mx-auto flex flex-col items-center gap-10">
+              <div class="flex items-center gap-4 text-primary/50">
+                <span class="material-symbols-outlined text-4xl">ward</span>
+                <div class="h-8 w-[1px] bg-slate-800"></div>
+                <span class="text-xs uppercase tracking-[0.3em] font-bold">Archives Officielles du Conseil V.1.1</span>
+              </div>
+              <div class="flex flex-col items-center gap-6">
+                <h3 class="text-slate-100 text-2xl font-bold tracking-widest uppercase">Soutenir Azrael</h3>
+                <div class="flex gap-4">
+                  <button
+                    class="w-12 h-12 rounded-full border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+                  >
+                    <span class="material-symbols-outlined text-xl">share</span>
+                  </button>
+                  <button
+                    class="w-12 h-12 rounded-full border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+                  >
+                    <span class="material-symbols-outlined text-xl">bookmark</span>
+                  </button>
+                  <button
+                    class="w-12 h-12 rounded-full border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+                  >
+                    <span class="material-symbols-outlined text-xl">fingerprint</span>
+                  </button>
+                </div>
+              </div>
+              <p class="text-slate-600 text-xs text-center">
+                Autorisé à la publication par le Secrétariat des Affaires Arcaniques. <br />
+                © Fiore — Tous droits réservés.
+              </p>
+            </div>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <!-- Ambient Audio System -->
+    <script>
+      (() => {
+        const btn = document.getElementById("audio-toggle");
+        const icon = document.getElementById("audio-icon");
+        if (!btn || !icon) return;
+
+        let audioEnabled = false;
+        let audioContext = null;
+        let masterGain = null;
+        let whisperOsc = null;
+        let windOsc = null;
+        let windGain = null;
+        let whisperGain = null;
+        let windFilter = null;
+
+        function initAudio() {
+          if (audioContext) return;
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+          masterGain = audioContext.createGain();
+          masterGain.gain.value = 0.15; // Volume global bas pour ambiance
+          masterGain.connect(audioContext.destination);
+
+          // Wind sound (low frequency oscillation with filter)
+          windOsc = audioContext.createOscillator();
+          windOsc.type = "sawtooth";
+          windOsc.frequency.value = 60;
+
+          windFilter = audioContext.createBiquadFilter();
+          windFilter.type = "lowpass";
+          windFilter.frequency.value = 300;
+          windFilter.Q.value = 1;
+
+          windGain = audioContext.createGain();
+          windGain.gain.value = 0.3;
+
+          windOsc.connect(windFilter);
+          windFilter.connect(windGain);
+          windGain.connect(masterGain);
+          windOsc.start();
+
+          // Modulate wind frequency for variation
+          const windLfo = audioContext.createOscillator();
+          windLfo.frequency.value = 0.1;
+          const windLfoGain = audioContext.createGain();
+          windLfoGain.gain.value = 15;
+          windLfo.connect(windLfoGain);
+          windLfoGain.connect(windOsc.frequency);
+          windLfo.start();
+
+          // Whisper sound (high frequency modulated noise simulation)
+          whisperOsc = audioContext.createOscillator();
+          whisperOsc.type = "triangle";
+          whisperOsc.frequency.value = 1200;
+
+          whisperGain = audioContext.createGain();
+          whisperGain.gain.value = 0.08;
+
+          const whisperFilter = audioContext.createBiquadFilter();
+          whisperFilter.type = "bandpass";
+          whisperFilter.frequency.value = 1800;
+          whisperFilter.Q.value = 2;
+
+          whisperOsc.connect(whisperFilter);
+          whisperFilter.connect(whisperGain);
+          whisperGain.connect(masterGain);
+          whisperOsc.start();
+
+          // Modulate whisper for spectral effect
+          const whisperLfo = audioContext.createOscillator();
+          whisperLfo.frequency.value = 0.3;
+          const whisperLfoGain = audioContext.createGain();
+          whisperLfoGain.gain.value = 200;
+          whisperLfo.connect(whisperLfoGain);
+          whisperLfoGain.connect(whisperOsc.frequency);
+          whisperLfo.start();
+        }
+
+        function toggleAudio() {
+          if (!audioEnabled) {
+            initAudio();
+            if (audioContext.state === "suspended") {
+              audioContext.resume();
+            }
+            masterGain.gain.setTargetAtTime(0.15, audioContext.currentTime, 0.3);
+            audioEnabled = true;
+            icon.textContent = "volume_up";
+            btn.classList.add("bg-primary", "text-white");
+            btn.classList.remove("text-primary");
+          } else {
+            if (audioContext && masterGain) {
+              masterGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.3);
+            }
+            audioEnabled = false;
+            icon.textContent = "volume_off";
+            btn.classList.remove("bg-primary", "text-white");
+            btn.classList.add("text-primary");
+          }
+        }
+
+        btn.addEventListener("click", toggleAudio);
+      })();
+    </script>
+
+    <!-- Scroll reveal + Magic particles -->
+    <script>
+      // IntersectionObserver scroll-reveal
+      (() => {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { threshold: 0.15 }
+        );
+        document.querySelectorAll(".reveal-up, .reveal-left, .reveal-right, .reveal-fade").forEach((el) => io.observe(el));
+      })();
+
+      // Magic particle canvas (ethereal sparks following the cursor and drifting)
+      (() => {
+        const canvas = document.getElementById("magic-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let w = (canvas.width = window.innerWidth);
+        let h = (canvas.height = window.innerHeight);
+
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = w * DPR;
+        canvas.height = h * DPR;
+        ctx.scale(DPR, DPR);
+
+        let particles = [];
+        const maxTrail = 180;
+        const colors = ["#8c25f4", "#af5fff", "#d1a3ff"];
+
+        function rand(min, max) {
+          return Math.random() * (max - min) + min;
+        }
+
+        class Particle {
+          constructor(x, y, vx, vy, life, size, color) {
+            this.x = x;
+            this.y = y;
+            this.vx = vx;
+            this.vy = vy;
+            this.life = life;
+            this.maxLife = life;
+            this.size = size;
+            this.color = color;
+          }
+          step(dt) {
+            this.life -= dt;
+            this.x += this.vx * dt * 60;
+            this.y += this.vy * dt * 60;
+            this.vx *= 0.985;
+            this.vy *= 0.985;
+            this.vy += 0.02; // subtle gravity
+          }
+          draw(ctx) {
+            const t = Math.max(this.life / this.maxLife, 0);
+            ctx.globalAlpha = t;
+            ctx.beginPath();
+            ctx.fillStyle = this.color;
+            ctx.shadowColor = this.color;
+            ctx.shadowBlur = 12;
+            ctx.arc(this.x, this.y, this.size * (0.6 + 0.4 * t), 0, Math.PI * 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        let last = performance.now();
+        function loop(now) {
+          const dt = Math.min((now - last) / 1000, 0.033);
+          last = now;
+
+          ctx.clearRect(0, 0, w, h);
+
+          // Ambient drifting sparks
+          if (particles.length < 80 && Math.random() < 0.4) {
+            particles.push(
+              new Particle(
+                rand(0, w),
+                rand(0, h),
+                rand(-0.3, 0.3),
+                rand(-0.2, 0.2),
+                rand(1.2, 2.2),
+                rand(1, 2),
+                colors[(Math.random() * colors.length) | 0]
+              )
+            );
+          }
+
+          // Update/draw
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.step(dt);
+            p.draw(ctx);
+            if (p.life <= 0) particles.splice(i, 1);
+          }
+
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+
+        // Mouse / touch emission
+        function emit(x, y, amount = 14, spread = 1.4) {
+          for (let i = 0; i < amount; i++) {
+            const a = rand(0, Math.PI * 2);
+            const s = rand(0.2, spread);
+            particles.push(
+              new Particle(
+                x,
+                y,
+                Math.cos(a) * s,
+                Math.sin(a) * s,
+                rand(0.6, 1.2),
+                rand(1.2, 2.4),
+                colors[(Math.random() * colors.length) | 0]
+              )
+            );
+          }
+          if (particles.length > maxTrail) particles.splice(0, particles.length - maxTrail);
+        }
+
+        window.addEventListener("pointermove", (e) => emit(e.clientX, e.clientY, 10, 1.8), { passive: true });
+        window.addEventListener(
+          "pointerdown",
+          (e) => {
+            emit(e.clientX, e.clientY, 26, 2.2);
+          },
+          { passive: true }
+        );
+
+        // Resize
+        window.addEventListener(
+          "resize",
+          () => {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+            canvas.width = w * DPR;
+            canvas.height = h * DPR;
+            ctx.scale(DPR, DPR);
+          },
+          { passive: true }
+        );
+      })();
+
+      // Preloader control (keep it "un peu lent")
+      (() => {
+        const pre = document.getElementById("preloader");
+        if (!pre) return;
+
+        const counterEl = document.getElementById("preloader-counter");
+        const MIN_MS = 3800; // ~3.8s : un peu lent, mais pas frustrant
+        const start = performance.now();
+
+        // Animated counter 00 -> 100 with easing
+        if (counterEl) {
+          const update = () => {
+            const elapsed = performance.now() - start;
+            const t = Math.min(elapsed / MIN_MS, 1);
+            const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+            let val = Math.floor(eased * 100);
+            if (val < 100) {
+              counterEl.textContent = String(val).padStart(2, "0");
+            } else {
+              counterEl.textContent = "100";
+            }
+            if (t < 1) requestAnimationFrame(update);
+          };
+          requestAnimationFrame(update);
+        }
+
+        function finish() {
+          // snap to 100 before fade
+          if (counterEl) counterEl.textContent = "100";
+          const elapsed = performance.now() - start;
+          const wait = Math.max(0, MIN_MS - elapsed);
+          setTimeout(() => {
+            pre.classList.add("opacity-0", "pointer-events-none");
+            document.body.classList.remove("no-scroll");
+            setTimeout(() => pre.remove(), 900);
+          }, wait);
+        }
+
+        let fontsReady = Promise.resolve();
+        try {
+          if (document.fonts && document.fonts.ready) fontsReady = document.fonts.ready;
+        } catch {}
+        window.addEventListener("load", () => {
+          Promise.resolve(fontsReady).finally(finish);
+        });
+      })();
+    </script>
+
+    <!-- Interactive Map Script -->
+    <script>
+      (() => {
+        const popup = document.getElementById("location-popup");
+        const popupTitle = document.getElementById("popup-title");
+        const popupDate = document.getElementById("popup-date");
+        const popupDescription = document.getElementById("popup-description");
+        const popupImpact = document.getElementById("popup-impact");
+        const popupClose = document.getElementById("popup-close");
+        const markers = document.querySelectorAll(".location-marker");
+
+        if (!popup || !markers.length) return;
+
+        // Location data
+        const locations = {
+          magnolia: {
+            title: "Magnolia",
+            date: "X770 - X794",
+            description: "Lieu de naissance et d'apprentissage d'Azrael. C'est ici qu'il a découvert sa connexion unique avec les traces éthériques et développé ses premières compétences en nécromancie sous la tutelle de son maître. Magnolia reste un point d'ancrage symbolique dans son parcours.",
+            impact: "Origines & Formation"
+          },
+          hargeon: {
+            title: "Hargeon",
+            date: "X784 (14 ans)",
+            description: "Première intervention majeure d'Azrael : scellement d'une brèche éthérique massive qui menaçait d'engloutir la ville portuaire. Des centaines d'esprits corrompus ont été confinés et purifiés. Cette action héroïque lui a valu sa première reconnaissance officielle.",
+            impact: "Intervention Critique"
+          },
+          era: {
+            title: "Era (Capitale)",
+            date: "X792 - X794",
+            description: "Siège du Conseil Magique. Azrael a effectué plusieurs missions de conseil et d'expertise auprès des autorités concernant la régulation des magies interdites. C'est ici qu'il a pris la décision de se porter candidat pour réformer le système de l'intérieur.",
+            impact: "Centre Politique"
+          },
+          crocus: {
+            title: "Crocus",
+            date: "X791",
+            description: "Capitale du Royaume de Fiore. Azrael y a médiatisé plusieurs conflits entre guildes et assisté les Chevaliers-Runes lors d'une crise arcanique lors des Grands Jeux Magiques. Sa neutralité et son expertise lui ont valu le respect des grandes guildes.",
+            impact: "Diplomatie & Médiation"
+          },
+          oaktown: {
+            title: "Oak Town",
+            date: "X789",
+            description: "Ancien fief de la guilde sombre Phantom Lord. Azrael a participé au nettoyage éthérique après la dissolution de la guilde, apaisant les âmes tourmentées et scellant les artefacts nécromantiques dangereux abandonnés dans les ruines de leur quartier général.",
+            impact: "Purification Post-Conflit"
+          },
+          onibus: {
+            title: "Onibus Town",
+            date: "X790",
+            description: "Petite ville paisible où Azrael a arrêté une expérimentation nécromantique illégale menée par un mage renégat. Il a libéré une douzaine d'âmes captives et confisqué des grimoires interdits qu'il a remis au Conseil. Cette intervention a renforcé sa réputation de gardien.",
+            impact: "Répression & Justice"
+          }
+        };
+
+        function showPopup(locationKey) {
+          const data = locations[locationKey];
+          if (!data) return;
+
+          popupTitle.textContent = data.title;
+          popupDate.textContent = data.date;
+          popupDescription.textContent = data.description;
+          popupImpact.textContent = data.impact;
+
+          popup.classList.remove("hidden");
+          popup.style.animation = "none";
+          setTimeout(() => {
+            popup.style.animation = "fadeIn 0.3s ease-out";
+          }, 10);
+        }
+
+        function hidePopup() {
+          popup.style.animation = "fadeOut 0.2s ease-out";
+          setTimeout(() => {
+            popup.classList.add("hidden");
+          }, 200);
+        }
+
+        // Add click listeners to markers
+        markers.forEach(marker => {
+          marker.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const location = marker.getAttribute("data-location");
+            showPopup(location);
+          });
+
+          // Hover effect
+          marker.addEventListener("mouseenter", function() {
+            this.style.transform = "scale(1.3)";
+            this.style.filter = "drop-shadow(0 0 12px #8c25f4)";
+          });
+
+          marker.addEventListener("mouseleave", function() {
+            this.style.transform = "scale(1)";
+            this.style.filter = "none";
+          });
+        });
+
+        // Close popup
+        if (popupClose) {
+          popupClose.addEventListener("click", hidePopup);
+        }
+
+        // Close on background click
+        popup.addEventListener("click", (e) => {
+          if (e.target === popup) hidePopup();
+        });
+
+        // Add CSS animations
+        const style = document.createElement("style");
+        style.textContent = `
+          @keyframes fadeIn {
+            from {
+              opacity: 0;
+              transform: translate(-50%, -50%) scale(0.9);
+            }
+            to {
+              opacity: 1;
+              transform: translate(-50%, -50%) scale(1);
+            }
+          }
+          @keyframes fadeOut {
+            from {
+              opacity: 1;
+              transform: translate(-50%, -50%) scale(1);
+            }
+            to {
+              opacity: 0;
+              transform: translate(-50%, -50%) scale(0.9);
+            }
+          }
+          .location-marker {
+            transition: transform 0.3s ease, filter 0.3s ease;
+          }
+        `;
+        document.head.appendChild(style);
+      })();
+    </script>
+  </body>
+</html>
